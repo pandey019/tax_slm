@@ -32,6 +32,20 @@ data:
       text_key: indexable_text
       licence: apache-2.0
       weight: 2
+    - name: legal_docs
+      kind: hf
+      hf_id: KanoonGPT/indian-legal-documents
+      split: train
+      text_key: text
+      licence: apache-2.0
+      weight: 4
+    - name: law_qa
+      kind: hf
+      hf_id: 169Pi/indian_law
+      split: train
+      text_key: response
+      licence: apache-2.0
+      weight: 3
 
 tokenizer:
   vocab_size: 16000
