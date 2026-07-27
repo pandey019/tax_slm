@@ -5,7 +5,7 @@ __pycache__/
 .ruff_cache/
 
 # NEVER commit data or weights. Git is not a data store.
-data/
+/data/
 artifacts/
 *.pt
 *.safetensors
