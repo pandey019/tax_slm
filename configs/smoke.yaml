@@ -1,0 +1,40 @@
+# SMOKE - runs in under 60 seconds on a CPU.
+# Run this before EVERY real run. It is not a toy; it is your seatbelt.
+name: smoke
+seed: 1337
+
+data:
+  sources:
+    - name: fake_general
+      kind: local
+      licence: test
+      weight: 3
+      path: data/interim/fake_general.jsonl
+    - name: fake_legal
+      kind: local
+      licence: test
+      weight: 1
+      path: data/interim/fake_legal.jsonl
+
+tokenizer:
+  vocab_size: 1000
+  min_frequency: 1
+
+model:
+  n_layer: 2
+  n_embd: 64
+  n_head: 4
+  n_kv_head: 2
+  intermediate_size: 128
+  context: 64
+
+train:
+  steps: 20
+  batch_size: 2
+  grad_accum: 1
+  warmup: 2
+  eval_every: 10
+  eval_batches: 2
+  save_every: 20
+  log_every: 5
+  dtype: float32

@@ -1,0 +1,55 @@
+name: base
+seed: 1337
+
+data:
+  sources:
+    - name: c4_en
+      kind: hf
+      hf_id: allenai/c4
+      hf_config: en
+      split: train
+      text_key: text
+      licence: odc-by
+      weight: 6
+    - name: sc_judgments
+      kind: hf
+      hf_id: vihaannnn/Indian-Supreme-Court-Judgements-Chunked
+      split: train
+      text_key: text
+      licence: mit
+      weight: 3
+    - name: income_tax_act
+      kind: hf
+      hf_id: varshith7/income-tax-act-india
+      split: train
+      text_key: content
+      licence: cc-by-4.0
+      weight: 1
+    - name: case_laws
+      kind: hf
+      hf_id: KanoonGPT/indian-case-laws
+      split: train
+      text_key: indexable_text
+      licence: apache-2.0
+      weight: 2
+
+tokenizer:
+  vocab_size: 16000
+
+model:
+  n_layer: 8
+  n_embd: 512
+  n_head: 8
+  n_kv_head: 4
+  intermediate_size: 1408
+  context: 512
+
+train:
+  steps: 60000
+  batch_size: 32
+  grad_accum: 4
+  lr: 4.0e-4
+  min_lr: 4.0e-5
+  warmup: 1000
+  dtype: float16
+  compile: false

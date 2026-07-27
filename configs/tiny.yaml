@@ -1,0 +1,27 @@
+# TINY - ~10M params. Trainable on a CPU overnight, or a free T4 in ~2 hours.
+# Use this to get the whole pipeline working end to end and produce a real,
+# if mediocre, model. Ship this before you attempt `base`.
+name: tiny
+seed: 1337
+
+data:
+
+tokenizer:
+  vocab_size: 8000
+
+model:
+  n_layer: 6
+  n_embd: 320
+  n_head: 8
+  n_kv_head: 4
+  intermediate_size: 896
+  context: 512
+
+train:
+  steps: 12000
+  batch_size: 16
+  grad_accum: 2
+  lr: 6.0e-4
+  min_lr: 6.0e-5
+  warmup: 300
+  dtype: float32

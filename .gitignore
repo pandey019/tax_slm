@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# NEVER commit data or weights. Git is not a data store.
+data/
+artifacts/
+*.pt
+*.safetensors
+*.jsonl
+*.log
+
+.env
+.ipynb_checkpoints/

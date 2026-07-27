@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "taxslm"
+version = "0.1.0"
+description = "A small language model for Indian tax law, trained from scratch."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+
+dependencies = [
+    "torch>=2.2",
+    "transformers>=4.40",
+    "tokenizers>=0.19",
+    "datasets>=2.19",
+    "pyyaml>=6.0",
+    "numpy>=1.26",
+]
+
+[project.optional-dependencies]
+scrape = ["requests>=2.31", "beautifulsoup4>=4.12", "lxml>=5.0", "pypdf>=4.0"]
+dev    = ["pytest>=8.0", "ruff>=0.5", "pandas>=2.0", "matplotlib>=3.8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
