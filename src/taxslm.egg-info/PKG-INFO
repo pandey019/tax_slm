@@ -11,6 +11,9 @@ Requires-Dist: tokenizers>=0.19
 Requires-Dist: datasets>=2.19
 Requires-Dist: pyyaml>=6.0
 Requires-Dist: numpy>=1.26
+Requires-Dist: sentence-transformers>=3.0
+Requires-Dist: faiss-cpu>=1.8
+Requires-Dist: gradio>=5.9.1
 Provides-Extra: scrape
 Requires-Dist: requests>=2.31; extra == "scrape"
 Requires-Dist: beautifulsoup4>=4.12; extra == "scrape"

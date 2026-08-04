@@ -13,9 +13,14 @@ src/taxslm/data/masking.py
 src/taxslm/data/scrape.py
 src/taxslm/data/tokenize_corpus.py
 src/taxslm/evaluation/__init__.py
+src/taxslm/evaluation/perplexity.py
 src/taxslm/model/__init__.py
 src/taxslm/model/build.py
 src/taxslm/publish/__init__.py
+src/taxslm/rag/__init__.py
+src/taxslm/rag/pipeline.py
+src/taxslm/rag/reader.py
+src/taxslm/rag/retriever.py
 src/taxslm/tokenizer/__init__.py
 src/taxslm/tokenizer/train.py
 src/taxslm/tokenizer/train_bpe.py
